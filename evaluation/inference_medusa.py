@@ -1,6 +1,8 @@
 """Generate answers with local models.
 
 Usage:
+CUDA_VISIBLE_DEVICES=${GPU_DEVICES} python -m evaluation.inference_medusa --model-path $Medusa_PATH --base-model $Vicuna_PATH --model-id ${MODEL_NAME}-medusa-${torch_dtype} --bench-name $bench_NAME --temperature $TEMP --dtype $torch_dtype
+CUDA_VISIBLE_DEVICES=1 python -m evaluation.inference_medusa --model-path /home/dataset-assist-0/models/medusa-vicuna-7b-v1.3 --base-model /home/dataset-assist-0/models/vicuna-7b-v1.3 --model-id vicuna-7b-v1.3-medusa-float16 --bench-name spec_bench --temperature 0.0 --dtype float16
 python3 gen_model_answer.py --model-path lmsys/fastchat-t5-3b-v1.0 --model-id fastchat-t5-3b-v1.0
 """
 import argparse

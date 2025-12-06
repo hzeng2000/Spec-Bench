@@ -1,6 +1,8 @@
 """Generate answers with local models.
 
 Usage:
+CUDA_VISIBLE_DEVICES=${GPU_DEVICES} USE_LADE=1 python -m evaluation.inference_lookahead --model-path $Vicuna_PATH --model-id ${MODEL_NAME}-lade-level-5-win-7-guess-7-${torch_dtype} --level 5 --window 7 --guess 7 --bench-name $bench_NAME --dtype $torch_dtype
+CUDA_VISIBLE_DEVICES=0 USE_LADE=1 python -m evaluation.inference_lookahead --model-path /home/dataset-assist-0/models/vicuna-7b-v1.3 --model-id vicuna-7b-v1.3-lade-level-5-win-7-guess-7-float16 --level 5 --window 7 --guess 7 --bench-name spec_bench --dtype float16
 python3 gen_model_answer.py --model-path lmsys/fastchat-t5-3b-v1.0 --model-id fastchat-t5-3b-v1.0
 """
 # adapted from fastchat: https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/gen_model_answer.py
